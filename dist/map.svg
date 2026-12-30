@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 220">
+<defs><linearGradient id="pin" x2=".7" y2="1"><stop stop-color="#ff9772"/><stop offset="1" stop-color="#f64d44"/></linearGradient>
+<filter id="blur" x="-50%" y="-100%" width="200%" height="300%"><feGaussianBlur stdDeviation="7"/></filter>
+<path id="paper" d="M45 85L104 69 160 87 214 73 239 175 165 196 100 175 19 193Z"/>
+<clipPath id="clip"><use href="#paper"/></clipPath></defs>
+<ellipse cx="130" cy="183" rx="97" ry="14" fill="#298c81" opacity=".32" filter="url(#blur)"/>
+<use href="#paper" fill="#b7edbd" stroke="#fff" stroke-linejoin="round" stroke-width="10"/>
+<g clip-path="url(#clip)" fill="none">
+<path stroke="#74cedf" stroke-width="21" d="M9 103Q65 102 93 142T196 172L256 147"/>
+<path stroke="white" stroke-width="9" d="M79 57L53 206M20 147L219 95M180 87L221 192M115 201L127 91M146 129L212 192"/>
+<path d="M104 69L100 175 165 196 160 87Z" fill="#0b857b" opacity=".17"/>
+<path stroke="#138b7b" stroke-width="4" stroke-dasharray="5 8" stroke-linecap="round" d="M59 160Q72 123 112 149T156 123"/>
+</g><circle cx="59" cy="160" r="7" fill="#018d81" stroke="#fff" stroke-width="3"/>
+<ellipse cx="155" cy="131" rx="22" ry="6" fill="#17695e" opacity=".25"/>
+<path fill="url(#pin)" d="M155 132C148 132 110 87 110 64A45 45 0 1 1 200 64C200 87 162 132 155 132"/>
+<circle cx="155" cy="63" r="19" fill="#fff"/>
+</svg>
