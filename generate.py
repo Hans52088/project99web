@@ -21,9 +21,10 @@ apps = [
      '請在本人知情同意下使用位置共享，並尊重長輩及孩童的隱私。定位權限、背景執行、裝置電量和網路狀況都可能影響更新速度與通知，提醒可能延遲或中斷。安心足跡是家庭照護輔助工具，無法保證防止走失，也無法取代緊急救援。')
 ]
 
-pages = [('index', '首頁')] + [(a[0], a[1]) for a in apps]
+pages = [('index', '首頁')] + [(a[0], a[1]) for a in apps] + [('tools', '實用網頁工具')]
 
 def target(key):
+    if key == "tools": return "index.html#web-tools"
     if key == "dayi": return "dayitalk/index.html"
     return "daytrail/index.html" if key == "trail" else key+".html"
 
@@ -41,7 +42,7 @@ def page(key, title, body):
 <body><div class="wrap">
 <header><a class="brand" href="index.html"><img src="logo.svg" alt="">Project 99</a><nav aria-label="主要選單">{nav}</nav></header>
 <main>{body}</main>
-<footer>© Project 99<a href="index.html">所有 App</a></footer>
+<footer>© Project 99<a href="index.html">回到首頁</a></footer>
 </div></body></html>
 ''', encoding='utf-8')
 
@@ -80,5 +81,13 @@ for key,name,en,v,build,summary,ios,updates,features,note in apps:
 {sections}
 <section><h2>使用須知</h2><p>{note}</p></section>
 </article>''')
-page('index','iOS App',f'''<div class="hero"><h1>Project <span>99</span></h1><p>從日常出發，開發實用的 iOS App。</p></div>
-<section><h2>iOS App</h2><div class="cards">{cards}</div></section>''')
+web_tools = [
+    ('retirement', '臺灣退休金試算', '整合勞退舊制、勞退新制與勞保老年給付試算，比較一次領、月領及退休後的生活費規劃。',
+     'https://hans52088.github.io/taiwan-retirement-calculator/')
+]
+tool_cards = ''.join(f'''<a class="card web-tool {theme}" href="{escape(url, quote=True)}">
+<div class="status"><b>網頁工具</b> 免安裝</div><h3>{escape(name)}</h3><p>{escape(summary)}</p><span class="more">立即開始試算 ↗</span></a>'''
+    for theme, name, summary, url in web_tools)
+page('index','App 與實用網頁工具',f'''<div class="hero"><h1>Project <span>99</span></h1><p>從日常生活出發，開發實用的 App 與網頁工具。</p></div>
+<section id="ios-apps"><h2>iOS App</h2><p class="section-caption">原生 iPhone 應用程式</p><div class="cards">{cards}</div></section>
+<section id="web-tools"><h2>實用網頁工具</h2><p class="section-caption">不需安裝，直接在手機或電腦的瀏覽器使用。</p><div class="cards">{tool_cards}</div></section>''')

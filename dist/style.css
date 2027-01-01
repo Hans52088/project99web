@@ -62,3 +62,17 @@ footer{margin-top:30px}
 @media(prefers-reduced-motion:reduce){.card{transition:none}}
 
 .guide-link{display:inline-block;padding:10px 18px;border-radius:12px;background:#08675c;color:white;text-decoration:none;font-weight:650}.guide-link:hover{text-decoration:underline}
+
+/* Web tools retain the app card layout with a distinct, warm palette. */
+.retirement{--ink:#96601f;--bg:#fff2df;--art:url(calculator.svg)}
+.section-caption{color:#587084;line-height:1.6;margin:-10px 0 20px}
+#web-tools{scroll-margin-top:20px}
+.web-tool:focus-visible,nav a:focus-visible{outline:3px solid #00877d;outline-offset:4px}
+@media(max-width:620px){
+  header{height:auto;flex-wrap:wrap;gap:10px;padding:16px 0}
+  header .brand{width:100%}
+  header nav{flex-wrap:wrap;gap:6px 16px}
+  header nav a:first-child{display:block}
+  header nav a{padding:4px 0}
+  .section-caption{margin:-7px 0 14px;font-size:.92rem}
+}
