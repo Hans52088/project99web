@@ -83,11 +83,13 @@ for key,name,en,v,build,summary,ios,updates,features,note in apps:
 </article>''')
 web_tools = [
     ('retirement', '臺灣退休金試算', '整合勞退舊制、勞退新制與勞保老年給付試算，比較一次領、月領及退休後的生活費規劃。',
-     'https://hans52088.github.io/taiwan-retirement-calculator/')
+     'https://hans52088.github.io/taiwan-retirement-calculator/', '立即開始試算 ↗'),
+    ('led-studio', 'ESP32 光點工房', '專為 ESP32 與 64×32 HUB75 LED 看板設計，預覽顯示效果、設定門鈴訊息及定時公告，並匯出 Arduino 程式。',
+     'https://hans52088.github.io/esp32-board-studio/', '開啟看板設定器 ↗')
 ]
 tool_cards = ''.join(f'''<a class="card web-tool {theme}" href="{escape(url, quote=True)}">
-<div class="status"><b>網頁工具</b> 免安裝</div><h3>{escape(name)}</h3><p>{escape(summary)}</p><span class="more">立即開始試算 ↗</span></a>'''
-    for theme, name, summary, url in web_tools)
+<div class="status"><b>網頁工具</b> 免安裝</div><h3>{escape(name)}</h3><p>{escape(summary)}</p><span class="more">{escape(action)}</span></a>'''
+    for theme, name, summary, url, action in web_tools)
 page('index','App 與實用網頁工具',f'''<div class="hero"><h1>Project <span>99</span></h1><p>從日常生活出發，開發實用的 App 與網頁工具。</p></div>
 <section id="ios-apps"><h2>iOS App</h2><p class="section-caption">原生 iPhone 應用程式</p><div class="cards">{cards}</div></section>
 <section id="web-tools"><h2>實用網頁工具</h2><p class="section-caption">不需安裝，直接在手機或電腦的瀏覽器使用。</p><div class="cards">{tool_cards}</div></section>''')

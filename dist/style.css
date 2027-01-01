@@ -76,3 +76,5 @@ footer{margin-top:30px}
   header nav a{padding:4px 0}
   .section-caption{margin:-7px 0 14px;font-size:.92rem}
 }
+
+.led-studio{--ink:#5342a1;--bg:#f0edfc;--art:url(led-board.svg)}
