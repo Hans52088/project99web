@@ -78,3 +78,9 @@ footer{margin-top:30px}
 }
 
 .led-studio{--ink:#5342a1;--bg:#f0edfc;--art:url(led-board.svg)}
+
+.homeupkeep{--ink:#a55431;--bg:#fff0e8;--art:url(homeupkeep.svg)}
+.photoslim{--ink:#824a9b;--bg:#f7ebfa;--art:url(photoslim.svg)}
+.smartprice{--ink:#81721d;--bg:#fff7db;--art:url(smartprice.svg)}
+.back-link{display:inline-block;color:var(--ink);font-weight:650;text-decoration:underline;margin-top:12px}
+@media(max-width:620px){.card.homeupkeep h3,.card.photoslim h3,.card.smartprice h3{font-size:clamp(20px,5.5vw,26px)}}
