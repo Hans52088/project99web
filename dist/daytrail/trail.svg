@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 320" fill="none">
+<defs><linearGradient id="fade"><stop stop-color="#e3f5ed"/><stop offset=".32" stop-color="#e3f5ed" stop-opacity="0"/></linearGradient></defs>
+<path fill="#c8ebda" d="M0 64L151 0H480V320H0Z"/>
+<path stroke="#95d7cd" stroke-width="43" d="M405 -30Q305 62 395 153T355 350"/>
+<path fill="#a7ddbb" d="M120 5L280 50L236 122L67 69ZM212 340L263 222L344 273L296 342ZM408 40L480 12V127L420 118Z"/>
+<path stroke="#f6fcf3" stroke-width="9" d="M20 44L480 201M58 306L250 -5M183 340L354 -14M71 143L364 320M236 174L480 49M93 256L289 300M417 320L480 223"/>
+<path stroke="#f6fcf3" stroke-width="20" d="M0 233L213 201L303 136L483 151"/>
+<path stroke="#138574" stroke-width="7" stroke-linecap="round" stroke-dasharray="3 13" d="M105 225L212 202Q219 201 224 191L244 138Q249 123 262 128L319 147"/>
+<circle cx="105" cy="225" r="11" fill="#087467" stroke="white" stroke-width="5"/>
+<path fill="#086959" stroke="#fff" stroke-width="5" d="M320 149C300 125 269 97 269 70a51 51 0 1 1 102 0c0 27-31 55-51 79Z"/>
+<path fill="#ffab60" d="M320 99L295 74C277 52 306 38 320 56C334 38 363 52 345 74Z"/>
+<path fill="url(#fade)" d="M0 0H480V320H0Z"/></svg>

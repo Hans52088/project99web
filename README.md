@@ -1,6 +1,5 @@
 # Project 99
 
-易說輸入法與安心足跡的繁體中文網站。以各專案最新開發版的 README、更新記錄及 Xcode 版本號為準。
+易說輸入法與安心足跡的公開說明網站。兩個 iOS App 的原始碼各自保留於私人專案。
 
-修改 generate.py 中的 apps 清單後，在本目錄執行 python3 generate.py，並將 dist 一起提交。版本資訊由人工核對與更新。
-使用 python3 -m http.server 8099 --directory dist --bind 127.0.0.1 預覽。部署時只需提供 dist 的靜態檔案。
+修改 releases.json 的版本、Build 與公開更新條列後，執行 python3 generate.py，提交生成的 dist 與資料檔。GitHub Pages 只發布 dist。指南內標示的圖文適用版本與最新 App 版本分開維護。

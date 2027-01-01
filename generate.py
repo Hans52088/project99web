@@ -1,9 +1,11 @@
 from pathlib import Path
+import json, re
+from html import escape
+releases=json.loads(Path("releases.json").read_text())
 
 apps = [
-    ('dayi', '易說輸入法', 'Dayi Talk', '0.7.12', 42, '大易打字、語音輸入，打造順手的 iPhone 鍵盤。', 'iOS 16 以上',
-     [('內建鍵盤更好辨認', '兩組大易佈局改名為「大易-1」和「大易-2」。佈局清單增加上下間距，保留原本的縮圖大小。預覽時，看空白鍵就能確認套用的佈局。'),
-      ('換用新版離線聯想資料庫', '採用 RIME 官方 data-1.0 聯想資料庫，同時保留你平常打字累積的學習紀錄和自編接續詞。')],
+    ('dayi', '易說輸入法', 'Dayi Talk', '0.7.12', 44, '大易打字、語音輸入，打造順手的 iPhone 鍵盤。', 'iOS 16 以上',
+     [('放大預覽佈局', '長按內建或自訂佈局縮圖即可查看鍵位，關閉後保留原佈局。'), ('換機備份', '可勾選 Cloudflare 帳號 ID 與 API Token，以明文寫入配置檔。請勿分享檔案。'), ('離線聯想', '加入台灣常用詞，保留個人學習紀錄與自編接續詞。')],
      [('離線打字', '在 iPhone「設定」的「一般」中選擇「鍵盤」，再到鍵盤清單新增易說。輸入時用地球鍵切換到易說，就能使用大易四碼、連續輸入、聯想字或 Dayi English。'),
       ('讓語音辨識記住慣用詞', '在「語音設定」裡開啟「語音字典與輸出」，把常聽錯的詞設成替換規則。例如將「一說」換成「易說」，送出前再確認文字。'),
       ('自訂工具列', '把計算機、日期時間、復原輸入或剪貼簿放到工具列。打字時可以直接算出金額，再點「插入」帶入結果。')],
@@ -19,8 +21,12 @@ apps = [
 
 pages = [('index', '首頁')] + [(a[0], a[1]) for a in apps]
 
+def target(key):
+    if key == "dayi": return "dayitalk/index.html"
+    return "daytrail/index.html" if key == "trail" else key+".html"
+
 def page(key, title, body):
-    nav = ''.join(f'<a href="{slug}.html"'+(' aria-current="page"' if slug == key else '')+f'>{label}</a>' for slug,label in pages)
+    nav = ''.join(f'<a href="{target(slug)}"'+(' aria-current="page"' if slug == key else '')+f'>{label}</a>' for slug,label in pages)
     Path('dist', key+'.html').write_text(f'''<!doctype html>
 <html lang="zh-Hant-TW">
 <head>
@@ -38,18 +44,32 @@ def page(key, title, body):
 ''', encoding='utf-8')
 
 def rows(items):
-    return '\n'.join(f'<h3>{name}</h3><p>{content}</p>' for name,content in items)
+    return '\n'.join((f'<h3>{name}</h3><p>{content}</p>' if name else f'<p style="margin-block:1em">{content}</p>') for name,content in items)
 
 cards = ''
 for key,name,en,v,build,summary,ios,updates,features,note in apps:
-    status = f'<div class="status"><b>開發中</b> v{v} · Build {build}</div>'
-    cards += f'''<a class="card {key}" href="{key}.html">{status}
-<h3>{name}</h3><p>{summary}</p><span class="more">查看介紹</span></a>'''
+    if key in releases:
+        data=releases[key]
+        v,build=data["version"],data["build"]
+        assert re.fullmatch(r"\d+\.\d+\.\d+",v) and type(build)==int
+        updates=[("",escape(note)) for note in data["notes"]]
+    folder="dayitalk" if key=="dayi" else "daytrail"
+    guidepage=Path("dist",folder,"index.html")
+    content=re.sub(r'<a data-release="[^"]+".*?</a>',"",guidepage.read_text())
+    link=f'<a data-release="{key}" href="../{key}.html" style="display:block;text-align:center;padding:12px;background:#e4f6f6;color:#095264;font:600 15px system-ui">v{v} · Build {build}　查看更新內容</a>'
+    guidepage.write_text(content.replace('</header>','</header>'+link,1))
+    badge = '操作指南' if key in ('trail','dayi') else '開發中'
+    action = '查看圖解指南' if key in ('trail','dayi') else '查看介紹'
+    guide = '<p><a class="guide-link" href="daytrail/index.html">查看安心足跡圖解指南</a></p>' if key == 'trail' else ''
+    if key == 'dayi': guide = '<p><a class="guide-link" href="dayitalk/index.html">查看易說圖解指南</a></p>'
+    status = f'<div class="status"><b>{badge}</b> v{v} · Build {build}</div>'
+    cards += f'''<a class="card {key}" href="{target(key)}">{status}
+<h3>{name}</h3><p>{summary}</p><span class="more">{action}</span></a>'''
     page(key,name,f'''<article>
-<div class="intro {key}">{status}<h1>{name}</h1><p>{en} · {ios}</p><p>{summary}</p></div>
+<div class="intro {key}">{status}<h1>{name}</h1><p>{en} · {ios}</p><p>{summary}</p>{guide}</div>
 <section><h2>本版更新</h2>{rows(updates)}</section>
 <section><h2>主要功能</h2>{rows(features)}</section>
 <section><h2>使用須知</h2><p>{note}</p></section>
 </article>''')
-page('index','開發中的 App',f'''<div class="hero"><h1>Project <span>99</span></h1><p>從日常出發，開發實用的 iOS App。</p></div>
-<section><h2>開發中的 App</h2><div class="cards">{cards}</div></section>''')
+page('index','iOS App',f'''<div class="hero"><h1>Project <span>99</span></h1><p>從日常出發，開發實用的 iOS App。</p></div>
+<section><h2>iOS App</h2><div class="cards">{cards}</div></section>''')
