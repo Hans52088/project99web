@@ -1,0 +1,36 @@
+name: Publish Project 99
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          python3 generate.py
+          python3 - <<'PY'
+          from pathlib import Path
+          import json, hashlib
+          for path,expected in json.loads(Path('images.sha256.json').read_text()).items():
+              assert hashlib.sha256(Path(path).read_bytes()).hexdigest()==expected, path
+          PY
+          cp releases.json dist/releases.json
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+      - id: deployment
+        uses: actions/deploy-pages@v4
