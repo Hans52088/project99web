@@ -1,6 +1,8 @@
 from pathlib import Path
 import json, re
 from html import escape
+from hashlib import sha256
+stylesheet_version=sha256(Path("dist/style.css").read_bytes()).hexdigest()[:12]
 releases=json.loads(Path("releases.json").read_text())
 
 apps = [
@@ -37,7 +39,7 @@ def page(key, title, body):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}｜Project 99</title>
 <link rel="icon" href="logo.svg">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v={stylesheet_version}">
 </head>
 <body><div class="wrap">
 <header><a class="brand" href="index.html"><img src="logo.svg" alt="">Project 99</a><nav aria-label="主要選單">{nav}</nav></header>
