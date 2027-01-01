@@ -1,0 +1,35 @@
+name: Import verified guide images
+on:
+  push:
+    paths: ['.github/workflows/import-guides.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - shell: python
+        run: |
+          from pathlib import Path
+          import json, hashlib, subprocess, concurrent.futures
+          def copy(item):
+              path, digest = item
+              assert path.startswith('dist/') and path.endswith('.png') and '..' not in path
+              dest = Path(path)
+              if dest.exists() and hashlib.sha256(dest.read_bytes()).hexdigest()==digest: return
+              data = subprocess.check_output(['curl','-fsSL','--retry','4','--max-time','45','https://project99web.hans-1492.chatgpt.site/'+path[5:]])
+              assert hashlib.sha256(data).hexdigest()==digest, path
+              dest.parent.mkdir(parents=True, exist_ok=True)
+              dest.write_bytes(data)
+          images=json.loads(Path('images.sha256.json').read_text())
+          assert len(images)==145
+          with concurrent.futures.ThreadPoolExecutor(5) as pool:
+              list(pool.map(copy,images.items()))
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add dist
+          git diff --cached --quiet || (git commit -m '匯入並校驗兩套指南的 145 張圖片' && git push)
