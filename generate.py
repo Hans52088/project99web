@@ -32,6 +32,7 @@ def target(key):
     if key == "apps": return "index.html#ios-apps"
     if key == "tools": return "index.html#web-tools"
     if key == "dayi": return "dayitalk/index.html"
+    if key == "photoslim": return "photoslim/index.html"
     return "daytrail/index.html" if key == "trail" else key+".html"
 
 def page(key, title, body):
@@ -69,10 +70,11 @@ for key,name,en,v,build,summary,ios,updates,features,note in apps:
         link=f'<a data-release="{key}" href="../{key}.html" style="display:block;text-align:center;padding:12px;background:#e4f6f6;color:#095264;font:600 15px system-ui">v{v} · Build {build}　查看更新內容</a>'
         guidepage.write_text(content.replace('</header>','</header>'+link,1))
     badge = '操作指南' if key in ('trail','dayi') else '開發中'
-    action = '查看圖解指南' if key in ('trail','dayi') else '查看介紹'
+    action = '查看圖解指南' if key in ('trail','dayi','photoslim') else '查看介紹'
     guide = '<p><a class="guide-link" href="daytrail/index.html">查看安心足跡圖解指南</a></p>' if key == 'trail' else ''
     if key == 'dayi': guide = '<p><a class="guide-link" href="dayitalk/index.html">查看易說圖解指南</a></p>'
-    if key not in ('trail','dayi'): guide = '<p><a class="back-link" href="index.html#ios-apps">返回所有 iOS App</a></p>'
+    if key == 'photoslim': guide = '<p><a class="guide-link" href="photoslim/index.html">查看照片壓縮大師圖解指南</a></p><p><a class="back-link" href="index.html#ios-apps">返回所有 iOS App</a></p>'
+    elif key not in ('trail','dayi'): guide = '<p><a class="back-link" href="index.html#ios-apps">返回所有 iOS App</a></p>'
     status = f'<div class="status"><b>{badge}</b> v{v} · Build {build}</div>'
     cards += f'''<a class="card {key}" href="{target(key)}">{status}
 <h3>{name}</h3><p>{summary}</p><span class="more">{action}</span></a>'''
