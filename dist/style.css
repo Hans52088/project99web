@@ -84,3 +84,6 @@ footer{margin-top:30px}
 .smartprice{--ink:#81721d;--bg:#fff7db;--art:url(smartprice.svg)}
 .back-link{display:inline-block;color:var(--ink);font-weight:650;text-decoration:underline;margin-top:12px}
 @media(max-width:620px){.card.homeupkeep h3,.card.photoslim h3,.card.smartprice h3{font-size:clamp(20px,5.5vw,26px)}}
+
+.mosaicguard{--ink:#3f6f83;--bg:#e7f1f5;--art:url(mosaicguard.svg)}
+@media(max-width:620px){.card.mosaicguard h3{font-size:clamp(20px,5.5vw,26px)}}

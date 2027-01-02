@@ -23,7 +23,8 @@ apps = [
      '請在本人知情同意下使用位置共享，並尊重長輩及孩童的隱私。定位權限、背景執行、裝置電量和網路狀況都可能影響更新速度與通知，提醒可能延遲或中斷。安心足跡是家庭照護輔助工具，無法保證防止走失，也無法取代緊急救援。'),
     ('homeupkeep', '家務保養管家', 'HomeUpkeep', '0.2.0', 3, '管理居家設備、家電與車輛的定期保養，記錄保固、提醒及維修費用。', 'iOS 17 以上', [('開發測試版', '目前為實機測試候選版本，已加入設備管理、保養範本、保固提醒與歷史紀錄。正式上架日期尚未確定。')], [('設備與保養計畫', '為家電、居家設備、車輛與濾芯建立資料，自訂保養週期、房間與分類，並由範本快速建立計畫。'), ('到期與保固提醒', '整理逾期、今日到期及近期保養項目，並設定保養及保固到期通知。提醒需允許系統通知。'), ('歷史與費用', '記錄完成日期、維修費用、備註及歷史，掌握家中設備的保養情況。'), ('離線與備份', '支援本機資料管理、JSON 備份及還原，無需登入。還原前請確認備份檔案內容。')], '功能仍在開發驗證中，尚未正式上架。保養週期僅供管理參考，請遵循設備原廠及專業保養指引。'),
     ('photoslim', '照片壓縮大師', 'PhotoSlim', '0.3.0', 4, '在手機本機壓縮照片、調整圖片尺寸和批次容量，方便分享並保護隱私。', 'iOS 17 以上', [('開發測試版', '目前為 iPhone 測試候選版本，支援整批容量控制、重試超標照片及分組分享；實機效能仍待驗證。')], [('照片壓縮與尺寸', '依用途選擇壓縮設定或自訂圖片尺寸與目標容量，保留原始照片。'), ('批次容量管理', '一次處理多張照片，以整批容量目標分配輸出空間，顯示實際結果及未達標項目。'), ('比較與分享', '預覽壓縮前後差異，依需求篩選達標檔案、重新命名與分組分享。'), ('本機隱私設計', '照片在裝置上進行處理，預設移除來源個人中繼資料，提供有限的拍攝日期或相機資訊保留選項。')], '功能仍在開發驗證中，尚未正式上架。壓縮結果依原圖、輸出格式及設定而異，不保證達到指定容量；記憶體與效能仍需實機量測。'),
-    ('smartprice', '智慧比價助手', 'SmartPrice', '0.2.0', 2, '比較商品單價、促銷與折價券，計算美國及台灣購物的實際入手價。', 'iOS 17 以上', [('開發測試版', '目前為美國／台灣雙市場測試候選版本，支援地區、語言、幣別、單位及促銷成本設定。正式上架日期尚未確定。')], [('規格與單價比較', '依包裝重量、容量或件數計算有效單價，支援美式、公制與台斤台兩等單位。'), ('優惠與折價券', '試算買一送一、多件折扣、組合優惠及可併用的折價券，須自行確認適用條件。'), ('美國與台灣購物模式', '依地區設定常見商家、貨幣、計量單位，試算手動輸入的稅金、運費、免運門檻及回饋。'), ('個人價格歷史', '保存歷史單價，協助比較上次和最低紀錄，觀察可能的縮水式通膨；支援本機備份。')], '功能仍在開發驗證中，尚未正式上架。價格及優惠條件由使用者輸入，不是即時商家報價，結帳金額及適用規則以實際商家為準。')
+    ('smartprice', '智慧比價助手', 'SmartPrice', '0.2.0', 2, '比較商品單價、促銷與折價券，計算美國及台灣購物的實際入手價。', 'iOS 17 以上', [('開發測試版', '目前為美國／台灣雙市場測試候選版本，支援地區、語言、幣別、單位及促銷成本設定。正式上架日期尚未確定。')], [('規格與單價比較', '依包裝重量、容量或件數計算有效單價，支援美式、公制與台斤台兩等單位。'), ('優惠與折價券', '試算買一送一、多件折扣、組合優惠及可併用的折價券，須自行確認適用條件。'), ('美國與台灣購物模式', '依地區設定常見商家、貨幣、計量單位，試算手動輸入的稅金、運費、免運門檻及回饋。'), ('個人價格歷史', '保存歷史單價，協助比較上次和最低紀錄，觀察可能的縮水式通膨；支援本機備份。')], '功能仍在開發驗證中，尚未正式上架。價格及優惠條件由使用者輸入，不是即時商家報價，結帳金額及適用規則以實際商家為準。'),
+    ('mosaicguard', '隱私馬賽克', 'MosaicGuard', '0.1.0', 1, '在 iPhone 本機為照片加上馬賽克、純色遮擋與可愛貼圖，輔助臉部、眼睛區域定位，完成後確認並分享編輯副本。', 'iOS 17 以上', [('開發測試版', '第一版原始碼測試候選，已加入手動遮罩、臉眼偵測建議、九款遮罩樣式、復原重做及 JPEG 匯出。Xcode 編譯與 iPhone 實機驗證仍待完成，尚未正式上架。')], [('多種遮罩樣式', '自由框選指定區域，提供方格馬賽克、水晶馬賽克、高斯模糊、純色遮擋，及愛心、小貓、星星、小熊、笑臉五款不透明貼圖。'), ('本機人臉與眼睛建議', '使用裝置上的 Vision 偵測臉部或雙眼位置，先檢視建議框再套用，可手動補上與微調。不辨識身分，也不保證偵測所有人物。'), ('編輯與匯出', '移動、縮放或刪除遮罩，支援復原及重做。匯出前確認編碼後的平面 JPEG，再儲存至相簿或透過系統分享。原圖不被覆寫。'), ('本機與隱私', '照片由使用者選取後在手機處理，匯出不複製來源 EXIF、GPS 等資料。輸出最長邊 4096 px、最多 1,200 萬像素，較大圖片會縮小。')], '開發測試候選，實機驗證尚待完成。馬賽克、模糊及自動偵測都無法保證匿名；敏感區域建議使用完整不透明遮罩並檢查輸出。')
 ]
 
 pages = [('index', '首頁'), ('apps', 'iOS App')] + [(a[0], a[1]) for a in apps if a[0] in ('trail','dayi')] + [('tools', '實用網頁工具')]
@@ -33,6 +34,7 @@ def target(key):
     if key == "tools": return "index.html#web-tools"
     if key == "dayi": return "dayitalk/index.html"
     if key == "photoslim": return "photoslim/index.html"
+    if key == "mosaicguard": return "mosaicguard/index.html"
     return "daytrail/index.html" if key == "trail" else key+".html"
 
 def page(key, title, body):
@@ -70,10 +72,11 @@ for key,name,en,v,build,summary,ios,updates,features,note in apps:
         link=f'<a data-release="{key}" href="../{key}.html" style="display:block;text-align:center;padding:12px;background:#e4f6f6;color:#095264;font:600 15px system-ui">v{v} · Build {build}　查看更新內容</a>'
         guidepage.write_text(content.replace('</header>','</header>'+link,1))
     badge = '操作指南' if key in ('trail','dayi') else '開發中'
-    action = '查看圖解指南' if key in ('trail','dayi','photoslim') else '查看介紹'
+    action = '查看圖解指南' if key in ('trail','dayi','photoslim','mosaicguard') else '查看介紹'
     guide = '<p><a class="guide-link" href="daytrail/index.html">查看安心足跡圖解指南</a></p>' if key == 'trail' else ''
     if key == 'dayi': guide = '<p><a class="guide-link" href="dayitalk/index.html">查看易說圖解指南</a></p>'
     if key == 'photoslim': guide = '<p><a class="guide-link" href="photoslim/index.html">查看照片壓縮大師圖解指南</a></p><p><a class="back-link" href="index.html#ios-apps">返回所有 iOS App</a></p>'
+    elif key == 'mosaicguard': guide = '<p><a class="guide-link" href="mosaicguard/index.html">查看隱私馬賽克圖解指南</a></p><p><a class="back-link" href="index.html#ios-apps">返回所有 iOS App</a></p>'
     elif key not in ('trail','dayi'): guide = '<p><a class="back-link" href="index.html#ios-apps">返回所有 iOS App</a></p>'
     status = f'<div class="status"><b>{badge}</b> v{v} · Build {build}</div>'
     cards += f'''<a class="card {key}" href="{target(key)}">{status}
@@ -84,7 +87,7 @@ for key,name,en,v,build,summary,ios,updates,features,note in apps:
     if key == 'trail':
         intro_text = '<p><strong>守護長輩，陪伴孩子，讓家人多一份安心。</strong></p><p>安心足跡是一款專為家庭照護與安全守護設計的 App。結合位置分享、日常足跡、生活提醒及一鍵報平安，讓家人即使不在身邊，也能多一份關心與安心。</p>'
         sections = feature_section + '\n' + update_section
-    elif key in ('homeupkeep','photoslim','smartprice'):
+    elif key in ('homeupkeep','photoslim','smartprice','mosaicguard'):
         sections = feature_section + '\n' + update_section.replace('本版更新','目前開發進度',1)
     else:
         sections = update_section + '\n' + feature_section
